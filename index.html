@@ -4,42 +4,64 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  html, body {
+  * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #000;
-    overflow: hidden;
   }
 
-  .player-kapsayici {
+  html, body {
     width: 100%;
-    height: 100vh;
+    height: 100%;
+    background-color: #0b0e11;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Üstten hizala */
+  }
+
+  /* MOBİL GÖRÜNÜM (Telefonlar) */
+  .cerceve {
+    width: 100%;
+    height: 56vh; /* Sadece üst menü, reklam bandı ve player kadar alan açar, altını keser */
     overflow: hidden;
     position: relative;
   }
 
-  /* 1. MOBİL AYARI (Ekran genişliği 768px ve altı) */
-  .player-kapsayici iframe {
+  .cerceve iframe {
     width: 100%;
-    height: 325vh; /* Alt kısımdaki Maç Listesi ve sekmeleri tamamen aşağı iter */
+    height: 1000px; /* İçerideki site normal boyutunda açılır, 56vh'den sonrası kesilir */
     border: 0;
     display: block;
   }
 
-  /* 2. BİLGİSAYAR / GENİŞ EKRAN AYARI (769px ve üstü) */
+  /* BİLGİSAYAR / TABLET GÖRÜNÜMÜ (769px ve üzeri) */
   @media (min-width: 769px) {
-    .player-kapsayici iframe {
-      width: 148%;  /* Sağ taraftaki maç listesini ekranın dışına iter ve keser */
-      height: 115vh; /* Alttaki ufak taşmaları temizler */
+    body {
+      align-items: center; /* Bilgisayarda ekranın tam ortasına al */
+    }
+
+    .cerceve {
+      /* Sadece sol taraftaki player sütununun genişliği kadar pencere açar */
+      width: 820px; 
+      height: 630px;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .cerceve iframe {
+      /* Siteyi masaüstü genişliğinde açar ama 820px'den sağda kalan maç listesini keser */
+      width: 1260px; 
+      height: 1000px;
+      margin-left: -15px; /* Sol kenar boşluğunu sıfırlar */
     }
   }
 </style>
 </head>
 <body>
 
-  <div class="player-kapsayici">
+  <div class="cerceve">
     <iframe 
       src="https://www.trgoals183.top/" 
       scrolling="no"
