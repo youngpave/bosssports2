@@ -13,48 +13,38 @@
   html, body {
     width: 100%;
     height: 100%;
-    background-color: #0b0e11;
+    background-color: #000;
     overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start; /* Üstten hizala */
   }
 
-  /* MOBİL GÖRÜNÜM (Telefonlar) */
+  /* MOBİL: Player'ın tamamını gösterir, altındaki sekmeleri keser */
   .cerceve {
     width: 100%;
-    height: 56vh; /* Sadece üst menü, reklam bandı ve player kadar alan açar, altını keser */
+    height: 65vh;
     overflow: hidden;
     position: relative;
   }
 
   .cerceve iframe {
     width: 100%;
-    height: 1000px; /* İçerideki site normal boyutunda açılır, 56vh'den sonrası kesilir */
+    height: 1200px;
     border: 0;
     display: block;
   }
 
-  /* BİLGİSAYAR / TABLET GÖRÜNÜMÜ (769px ve üzeri) */
+  /* BİLGİSAYAR: Sağdaki "Tün..." ve ikon şeridini keser, player'ı ekrana yayar */
   @media (min-width: 769px) {
-    body {
-      align-items: center; /* Bilgisayarda ekranın tam ortasına al */
-    }
-
     .cerceve {
-      /* Sadece sol taraftaki player sütununun genişliği kadar pencere açar */
-      width: 820px; 
-      height: 630px;
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
-      border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     }
 
     .cerceve iframe {
-      /* Siteyi masaüstü genişliğinde açar ama 820px'den sağda kalan maç listesini keser */
-      width: 1260px; 
-      height: 1000px;
-      margin-left: -15px; /* Sol kenar boşluğunu sıfırlar */
+      /* Siteyi ekran genişliğinden biraz daha geniş açıp sağdaki listeyi dışarı iter */
+      width: 118vw;
+      height: 125vh;
+      transform: translateX(-2%);
     }
   }
 </style>
